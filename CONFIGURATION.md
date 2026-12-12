@@ -1,22 +1,76 @@
-# Frontend configuration
+# MentorEdu Frontend
 
-Use Node.js 22 and npm. Run the [MentorEdu backend](https://github.com/thuminhnt/MentorEdu/blob/master/CONFIGURATION.md), then install the frontend dependencies and start Vite.
+React + Vite application for MentorEdu platform.
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
 
 ```bash
-npm ci
+npm install
+```
+
+### Running the Application
+
+```bash
 npm run dev
 ```
 
-The development site defaults to `http://localhost:5173`. To override the API address locally, add a `.env.local` file:
+The application will start on: **http://localhost:5173**
 
-```dotenv
+## Port Configuration
+
+⚠️ **Important**: This application uses **ONLY TWO PORTS**:
+
+- **Frontend**: `http://localhost:5173` (Vite dev server)
+- **Backend API**: `https://localhost:7082` (configured in `.env`)
+
+**DO NOT open additional ports.**
+
+### Environment Configuration
+
+File: `.env`
+
+```env
 VITE_API_BASE_URL=https://localhost:7082
 ```
 
-Set this URL to the API origin for a deployed build. Vite's `VITE_*` variables are visible in the browser, so store payment and AI credentials on the backend.
+## Project Structure
+
+```
+my-app/
+├── src/
+│   ├── api/           # API client functions
+│   ├── components/    # React components
+│   ├── pages/         # Page components
+│   ├── routes/        # Route configuration
+│   ├── context/       # React Context providers
+│   ├── hooks/         # Custom hooks
+│   └── utils/         # Utility functions
+├── public/            # Static assets
+└── .env               # Environment variables
+```
+
+## Build for Production
 
 ```bash
 npm run build
 ```
 
-Vite writes the production build to `dist/`. Configure the frontend host to serve the app for React Router paths, including `/payment/callback`.
+Output will be in `dist/` folder.
+
+---
+
+## Original Vite Template Info
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
