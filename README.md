@@ -1,76 +1,39 @@
-# MentorEdu Frontend
+# MentorEdu
 
-React + Vite application for MentorEdu platform.
+MentorEdu is a web application for finding mentors, requesting sessions, and managing mentoring activity.
 
-## Quick Start
+[Live demo](https://mentoredu-demo.onrender.com/) · [Backend](https://github.com/thuminhnt/MentorEdu) · [Frontend](https://github.com/thuminhnt/my-app) · [Local configuration](CONFIGURATION.md)
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
+## What to try
 
-### Installation
+| Role | Features |
+| --- | --- |
+| Student | Browse mentor profiles, request a session, check order history, and use the wallet. |
+| Mentor | Manage a mentor profile, review requests, and communicate with students. |
+| Admin | Review mentor applications and inspect the AI score, reasoning, and flags. |
+| AI Assistant | Ask questions about finding mentors, booking, and using MentorEdu. |
 
-```bash
-npm install
-```
+### AI CV review and chatbot
 
-### Running the Application
+- **CV review** reads supported application attachments, summarizes strengths and concerns, and produces an assessment for Admin. Try **Mentor Applications → AI Analysis** with authorized Admin access.
+- **AI Assistant** opens from the chat button. Try asking “How do I find a React mentor?”
+- The hosted demo can fall back to **Groq** when Gemini is unavailable or reaches quota.
 
-```bash
-npm run dev
-```
+Public visitors can browse the live demo. Contact the repository owner to arrange access to the Mentor or Admin workflows.
 
-The application will start on: **http://localhost:5173**
+## VNPay sandbox
 
-## Port Configuration
+From a signed-in student or mentor account, open **Wallet → Deposit → VNPay**. On the VNPay **Test** page, choose a domestic card and select **NCB**.
 
-⚠️ **Important**: This application uses **ONLY TWO PORTS**:
+| Field | Sandbox value |
+| --- | --- |
+| Card number | `9704198526191432198` |
+| Cardholder | `NGUYEN VAN A` |
+| Issue date | `07/15` |
+| OTP | `123456` |
 
-- **Frontend**: `http://localhost:5173` (Vite dev server)
-- **Backend API**: `https://localhost:7082` (configured in `.env`)
+The test card is for VNPay Sandbox only. See the [VNPay sandbox guide](https://sandbox.vnpaytest.vn/apis/docs/gioi-thieu/).
 
-**DO NOT open additional ports.**
+## This repository
 
-### Environment Configuration
-
-File: `.env`
-
-```env
-VITE_API_BASE_URL=https://localhost:7082
-```
-
-## Project Structure
-
-```
-my-app/
-├── src/
-│   ├── api/           # API client functions
-│   ├── components/    # React components
-│   ├── pages/         # Page components
-│   ├── routes/        # Route configuration
-│   ├── context/       # React Context providers
-│   ├── hooks/         # Custom hooks
-│   └── utils/         # Utility functions
-├── public/            # Static assets
-└── .env               # Environment variables
-```
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-Output will be in `dist/` folder.
-
----
-
-## Original Vite Template Info
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
+React and Vite frontend with React Router. Authentication, mentoring, AI, and wallet APIs live in the [backend repository](https://github.com/thuminhnt/MentorEdu).
